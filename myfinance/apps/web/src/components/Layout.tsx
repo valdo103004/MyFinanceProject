@@ -6,6 +6,7 @@ import { api } from '../services/api';
 
 interface LayoutProps extends PropsWithChildren {
   User: User;
+  onLogout: () => void;
 }
 
 const links = [
@@ -14,12 +15,13 @@ const links = [
   { To: '/categories', Label: 'Kategori', Icon: Settings2 }
 ];
 
-export function Layout({ User, children }: LayoutProps) {
+export function Layout({ User, onLogout, children }: LayoutProps) {
   const navigate = useNavigate();
 
   const handleLogout = async () => {
     await api.logout();
-    navigate('/login');
+    onLogout();
+    navigate('/login', { replace: true });
   };
 
   return (

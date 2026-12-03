@@ -1,11 +1,11 @@
-
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { WalletCards } from 'lucide-react';
+import type { User } from '@myfinance/shared';
 import { api } from '../services/api';
 
-export function RegisterPage() {
+export function RegisterPage({ onSuccess }: { onSuccess: (user: User) => void }) {
   const navigate = useNavigate();
 
   const [Name, setName] = useState('');
@@ -27,13 +27,14 @@ export function RegisterPage() {
     setLoading(true);
 
     try {
-      await api.register({
+      const result = await api.register({
         Name,
         Email,
         Password
       });
 
-      navigate('/');
+      onSuccess(result.User);
+      navigate('/', { replace: true });
     } catch (error: unknown) {
       setErrorMessage(
         error instanceof Error
